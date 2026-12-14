@@ -1,0 +1,2234 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGCTUB Cover Page Generator</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --green: #187236;
+      --green-dark: #115427;
+      --green-soft: #eaf5ee;
+      --bg: #e2e8f0;
+      --panel: #ffffff;
+      --card: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+
+    html, body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      min-height: 100vh;
+      width: 100%;
+    }
+
+    @media (max-width: 920px) {
+      .app-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Form Sidebar */
+    .sidebar {
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 14px;
+      overflow-y: auto;
+      max-height: 100vh;
+    }
+
+    @media (max-width: 920px) {
+      .sidebar {
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card.highlight {
+      background: #f2f9f4;
+      border-color: #bfe0ca;
+    }
+
+    .card-title {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--green);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .toggle-btn {
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: #334155;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--green);
+      color: #ffffff;
+      border-color: var(--green);
+    }
+
+    .field {
+      margin-bottom: 8px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 400px) {
+      .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label.lbl {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 3px;
+    }
+
+    input.inp, select.sel {
+      width: 100%;
+      padding: 8.5px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      color: #0f172a;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    input.inp:focus, select.sel:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(24, 114, 54, 0.14);
+    }
+
+    .date-wrap {
+      display: flex;
+      gap: 6px;
+    }
+
+    .date-btn {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--green);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .date-btn input[type="date"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      background: #16a34a;
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(22, 163, 74, 0.28);
+      margin-bottom: 8px;
+    }
+
+    .btn-wa:hover {
+      background: #15803d;
+    }
+
+    .btn-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-bottom: 7px;
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: #1e293b;
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    .btn-danger {
+      background: #ffffff;
+      color: #dc2626;
+      border-color: #fecaca;
+    }
+
+    .btn-danger:hover {
+      background: #fef2f2;
+    }
+
+    .sidebar-footer {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      text-align: center;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .sidebar-footer strong {
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .sidebar-footer a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* Right Preview Pane */
+    .preview-pane {
+      background: #d8dfe8;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      max-height: 100vh;
+      min-width: 0;
+    }
+
+    @media (max-width: 920px) {
+      .preview-pane {
+        max-height: none;
+      }
+    }
+
+    .toolbar {
+      background: rgba(248, 250, 252, 0.97);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .toolbar-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .zoom-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+
+    .z-btn {
+      border: none;
+      background: transparent;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 13px;
+      min-width: 30px;
+      height: 28px;
+      padding: 0 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .z-btn:hover {
+      background: #f1f5f9;
+    }
+
+    .z-btn.active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .z-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      min-width: 42px;
+      text-align: center;
+    }
+
+    .stage {
+      flex: 1;
+      width: 100%;
+      padding: 16px 12px 40px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow-x: auto;
+    }
+
+    .sheet-holder {
+      position: relative;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* =====================================================================
+       EXACT MASTER A4 COVER PAGE REPLICA (794px x 1123px / 210mm x 297mm)
+       ===================================================================== */
+    .a4-sheet {
+      width: 794px;
+      height: 1123px;
+      background: #ffffff;
+      padding: 10mm;
+      position: relative;
+      overflow: hidden;
+      transform-origin: top center;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.2), 0 4px 12px rgba(15, 23, 42, 0.08);
+      font-family: "Segoe UI", Calibri, Arial, Helvetica, sans-serif;
+      color: #181a19;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .a4-frame {
+      width: 100%;
+      height: 100%;
+      border: 1.3px solid #111111;
+      padding: 15mm 14mm 14mm 14mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .watermark {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 430px;
+      height: 430px;
+      opacity: 0.06;
+      filter: saturate(0.65) brightness(1.06);
+      pointer-events: none;
+      z-index: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .uni-header {
+      text-align: center;
+      margin-top: 1mm;
+    }
+
+    .uni-name {
+      font-family: "Times New Roman", Georgia, Times, serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #187236;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    /* Pure Black Department Name in Heading */
+    .uni-dept {
+      margin-top: 4px;
+      margin-bottom: 11px;
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: 0.15px;
+    }
+
+    .uni-rule {
+      width: 100%;
+      height: 1.5px;
+      background: #222222;
+    }
+
+    .title-wrap {
+      text-align: center;
+      margin-top: 13mm;
+      margin-bottom: 12mm;
+    }
+
+    .doc-heading {
+      font-family: "Times New Roman", Georgia, Times, serif;
+      font-size: 26.5px;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: 5.5px;
+      padding-left: 5.5px;
+      text-transform: uppercase;
+      line-height: 1.2;
+    }
+
+    .meta-list {
+      width: 100%;
+      margin-bottom: 11mm;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: baseline;
+      padding: 8.5px 4px;
+      border-bottom: 1px solid #d4dbd6;
+      min-height: 32px;
+    }
+
+    .meta-lbl {
+      width: 164px;
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #187236;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+    }
+
+    .meta-val {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 700;
+      color: #181a19;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .boxes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .info-box {
+      background: rgba(24, 114, 54, 0.04);
+      border: 1px solid #d4dbd6;
+      height: 234px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .box-bar {
+      background: #187236;
+      color: #ffffff;
+      padding: 7.5px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .stu-list {
+      padding: 14px 14px 8px 14px;
+    }
+
+    .stu-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 8.5px;
+    }
+
+    .stu-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .stu-key {
+      width: 72px;
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #187236;
+    }
+
+    .stu-val {
+      flex: 1;
+      font-size: 12px;
+      font-weight: 700;
+      color: #181a19;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .tch-body {
+      padding: 16px 14px 10px 14px;
+    }
+
+    .tch-name {
+      font-family: "Times New Roman", Georgia, Times, serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #181a19;
+      line-height: 1.3;
+      min-height: 20px;
+      word-break: break-word;
+    }
+
+    .tch-desig {
+      font-size: 12px;
+      font-style: italic;
+      font-weight: 600;
+      color: #346e48;
+      margin-top: 3px;
+      min-height: 17px;
+      word-break: break-word;
+    }
+
+    .box-foot {
+      padding: 0 14px 13px 14px;
+    }
+
+    .box-dept {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1e2320;
+      line-height: 1.35;
+    }
+
+    .box-uni {
+      font-size: 10px;
+      font-weight: 400;
+      color: #5f6662;
+      margin-top: 1.5px;
+    }
+
+    .sheet-bottom {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 10mm;
+      padding-bottom: 1mm;
+    }
+
+    .sub-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: #187236;
+      letter-spacing: 0.75px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .sub-val {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #181a19;
+      min-height: 18px;
+    }
+
+    .sig-box {
+      text-align: center;
+      width: 190px;
+    }
+
+    .sig-line {
+      width: 100%;
+      border-top: 1.2px solid #222222;
+      margin-bottom: 6px;
+    }
+
+    .sig-lbl {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #4b524e;
+    }
+
+    /* Compact A4 PDF Ready Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background: #ffffff;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-head {
+      background: #14532d;
+      color: #ffffff;
+      padding: 12px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h2 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .modal-x {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #ffffff;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .file-tag {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-all;
+    }
+
+    .modal-img-wrap {
+      background: #e2e8f0;
+      border-radius: 9px;
+      padding: 8px;
+      display: flex;
+      justify-content: center;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      max-width: 195px;
+      height: auto;
+      background: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      left: 16px;
+      max-width: 380px;
+      margin-left: auto;
+      background: #14532d;
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      z-index: 120;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      html, body {
+        width: 210mm;
+        height: 297mm;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        overflow: hidden !important;
+      }
+
+      .sidebar, .toolbar, .modal-bg, .toast {
+        display: none !important;
+      }
+
+      .app-layout, .preview-pane, .stage, .sheet-holder {
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        max-height: none !important;
+        overflow: visible !important;
+      }
+
+      .a4-sheet {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-layout">
+    <!-- Left Form Sidebar -->
+    <aside class="sidebar">
+      <form id="coverForm" autocomplete="off">
+        <div class="card">
+          <div class="card-title"><span>Cover Type</span></div>
+          <div class="toggle-grid">
+            <button type="button" class="toggle-btn active" id="btnAssignment">ASSIGNMENT</button>
+            <button type="button" class="toggle-btn" id="btnLabReport">LAB REPORT</button>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-title"><span>Department</span></div>
+          <div class="field">
+            <select id="selDepartment" class="sel" aria-label="Department">
+              <option value="Department of Computer Science &amp; Engineering">Department of Computer Science &amp; Engineering</option>
+              <option value="Department of Business Administration">Department of Business Administration</option>
+              <option value="Department of English">Department of English</option>
+              <option value="Department of Law">Department of Law</option>
+              <option value="Department of Pharmacy">Department of Pharmacy</option>
+              <option value="Department of Journalism &amp; Media Studies">Department of Journalism &amp; Media Studies</option>
+              <option value="Department of Sociology">Department of Sociology</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span id="sec1Title">1. Assignment Details</span></div>
+
+          <div class="field" id="expNoGroup" style="display:none;">
+            <label class="lbl" for="inpExpNo">Experiment No</label>
+            <input type="text" id="inpExpNo" class="inp" value="" placeholder="e.g., 01" />
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="inpTopic" id="lblTopic">Assignment Topic</label>
+            <input type="text" id="inpTopic" class="inp" value="" placeholder="e.g., Parsers (Classwork + Homework)" />
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="inpCourseTitle">Course Title</label>
+            <input type="text" id="inpCourseTitle" class="inp" value="" placeholder="e.g., Introduction to Compilers" />
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="inpCourseCode">Course Code</label>
+            <input type="text" id="inpCourseCode" class="inp" value="" placeholder="e.g., 07-0619-COM 703" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>2. Submitted By</span></div>
+
+          <div class="field">
+            <label class="lbl" for="inpStudentName">Student Name</label>
+            <input type="text" id="inpStudentName" class="inp" value="" placeholder="Enter full name" />
+          </div>
+
+          <div class="field row-2">
+            <div>
+              <label class="lbl" for="inpStudentId">Student ID</label>
+              <input type="text" id="inpStudentId" class="inp" value="" placeholder="e.g., 230241067" />
+            </div>
+            <div>
+              <label class="lbl" for="inpSemester">Semester</label>
+              <input type="text" id="inpSemester" class="inp" value="" placeholder="e.g., 7th (B)" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="inpProgram">Program</label>
+            <input type="text" id="inpProgram" list="progList" class="inp" value="" placeholder="e.g., B.Sc. (Hons) in CSE" />
+            <datalist id="progList">
+              <option value="B.Sc. (Hons) in CSE"></option>
+              <option value="M.Sc. in CSE"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>3. Submitted To</span></div>
+
+          <div class="field">
+            <label class="lbl" for="inpTeacherName">Teacher Name</label>
+            <input type="text" id="inpTeacherName" class="inp" value="" placeholder="Enter teacher name" />
+          </div>
+
+          <div class="field">
+            <label class="lbl" for="inpTeacherDesig">Teacher Designation</label>
+            <input type="text" id="inpTeacherDesig" class="inp" value="" placeholder="e.g., Lecturer" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>4. Date of Submission</span></div>
+          <div class="field">
+            <div class="date-wrap">
+              <input type="text" id="inpDate" class="inp" value="" placeholder="e.g., December 14, 2026" />
+              <label class="date-btn" title="Pick Date">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                  <line x1="16" y1="2" x2="16" y2="6"></line>
+                  <line x1="8" y1="2" x2="8" y2="6"></line>
+                  <line x1="3" y1="10" x2="21" y2="10"></line>
+                </svg>
+                <input type="date" id="datePicker" aria-label="Pick Date" />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="card highlight">
+          <div class="card-title"><span>Export &amp; Share</span></div>
+
+          <button type="button" class="btn btn-wa" id="btnShareWaPdf">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            <span>Share PDF on WhatsApp</span>
+          </button>
+
+          <div class="btn-grid-2">
+            <button type="button" class="btn btn-primary" id="btnDlPdf">Download PDF</button>
+            <button type="button" class="btn btn-outline" id="btnDlDocx">Download DOCX</button>
+          </div>
+
+          <div class="btn-grid-2" style="margin-bottom:0;">
+            <button type="button" class="btn btn-outline" id="btnPrint">Print A4</button>
+            <button type="button" class="btn btn-danger" id="btnReset">Reset</button>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          Developed by <strong>Rafiq</strong> &bull; <a href="mailto:mdrafiqbgc@gmail.com">mdrafiqbgc@gmail.com</a>
+        </div>
+      </form>
+    </aside>
+
+    <!-- Right A4 Preview Pane -->
+    <section class="preview-pane">
+      <div class="toolbar">
+        <div class="toolbar-title">
+          <span class="dot"></span>
+          <span>A4 Preview (210mm × 297mm)</span>
+        </div>
+
+        <div class="zoom-bar">
+          <button type="button" class="z-btn" id="btnZoomOut" title="Zoom Out">−</button>
+          <span class="z-val" id="zoomReadout">Fit</span>
+          <button type="button" class="z-btn" id="btnZoomIn" title="Zoom In">+</button>
+          <button type="button" class="z-btn active" id="btnZoomFit" title="Fit">Fit</button>
+        </div>
+      </div>
+
+      <div class="stage" id="previewStage">
+        <div class="sheet-holder" id="sheetHolder">
+          <div class="a4-sheet" id="a4Sheet">
+            <div class="a4-frame">
+
+              <!-- Official BGCTUB Circular Crest Watermark -->
+              <div class="watermark" aria-hidden="true">
+                <svg viewBox="0 0 500 500" width="430" height="430">
+                  <defs>
+                    <path id="bgcTopTextArc" d="M 86,250 A 164,164 0 1,1 414,250" fill="none" />
+                    <path id="bgcBotTextArc" d="M 73,250 A 177,177 0 1,0 427,250" fill="none" />
+                    <clipPath id="bgcInnerClip">
+                      <circle cx="250" cy="250" r="196" />
+                    </clipPath>
+                  </defs>
+
+                  <!-- Outer Dark Ring -->
+                  <circle cx="250" cy="250" r="218" fill="#ffffff" stroke="#241f20" stroke-width="10" />
+
+                  <!-- Clipped Inner Emblem Elements -->
+                  <g clip-path="url(#bgcInnerClip)">
+                    <!-- Cream Center Fill -->
+                    <circle cx="250" cy="250" r="196" fill="#fcf7eb" />
+
+                    <!-- Top Forest Green Arc Band -->
+                    <path d="M 46,226 A 204,204 0 0,1 454,226 L 372,226 A 122,122 0 0,0 128,226 Z" fill="#0d823b" />
+
+                    <!-- Bottom Golden Yellow Arc Band -->
+                    <path d="M 46,274 A 204,204 0 0,0 454,274 L 372,274 A 122,122 0 0,1 128,274 Z" fill="#eaa72d" />
+
+                    <!-- Left Black ESTD Badge -->
+                    <rect x="44" y="233" width="88" height="34" fill="#241f20" />
+
+                    <!-- Right Black 2001 Badge -->
+                    <rect x="368" y="233" width="88" height="34" fill="#241f20" />
+                  </g>
+
+                  <!-- Inner Ring Border -->
+                  <circle cx="250" cy="250" r="196" fill="none" stroke="#241f20" stroke-width="3" />
+
+                  <!-- Top Curved White BGCTUB Text -->
+                  <text fill="#ffffff" font-size="47" font-weight="900" font-family="'Arial Black', 'Segoe UI', Arial, sans-serif" letter-spacing="7">
+                    <textPath href="#bgcTopTextArc" startOffset="50%" text-anchor="middle">BGCTUB</textPath>
+                  </text>
+
+                  <!-- ESTD & 2001 Labels -->
+                  <text x="90" y="255" fill="#ffffff" font-size="16" font-weight="800" font-family="Arial, sans-serif" text-anchor="middle" letter-spacing="2">ESTD</text>
+                  <text x="410" y="255" fill="#ffffff" font-size="16" font-weight="800" font-family="Arial, sans-serif" text-anchor="middle" letter-spacing="2">2001</text>
+
+                  <!-- Bottom Curved Dark BGC TRUST UNIVERSITY BANGLADESH Text -->
+                  <text fill="#241f20" font-size="19.5" font-weight="800" font-family="Arial, sans-serif" letter-spacing="1.8">
+                    <textPath href="#bgcBotTextArc" startOffset="50%" text-anchor="middle">BGC TRUST UNIVERSITY BANGLADESH</textPath>
+                  </text>
+
+                  <!-- Top Central Circular Open Book Emblem -->
+                  <circle cx="250" cy="176" r="35" fill="#c09b40" stroke="#0d823b" stroke-width="3.2" />
+                  <g transform="translate(250, 177)">
+                    <path d="M -23,-10 Q -11,-15 0,-9 Q 11,-15 23,-10 L 21,11 Q 10,6 0,12 Q -10,6 -21,11 Z" fill="#ffffff" stroke="#0d823b" stroke-width="2" />
+                    <path d="M -19,-13 Q -9,-18 0,-12 Q 9,-18 19,-13 L 18,8 Q 9,3 0,9 Q -9,3 -18,8 Z" fill="#ffffff" stroke="#0d823b" stroke-width="1.8" />
+                    <line x1="0" y1="-12" x2="0" y2="12" stroke="#0d823b" stroke-width="2.2" />
+                  </g>
+
+                  <!-- Central Gold-Filled, Green-Outlined "BGC" Monogram -->
+                  <g fill="#c09b40" stroke="#0d823b" stroke-width="3.2" stroke-linejoin="round">
+                    <!-- B -->
+                    <path d="M 148,205 H 192 C 206,205 213,212 213,222 C 213,229 209,234 203,237 C 211,240 215,246 215,254 C 215,266 206,273 192,273 H 148 Z M 169,219 V 231 H 188 C 192,231 195,229 195,225 C 195,221 192,219 188,219 Z M 169,243 V 258 H 190 C 195,258 198,255 198,251 C 198,246 195,243 190,243 Z" />
+                    <!-- G -->
+                    <path d="M 236,225 H 276 V 238 H 242 C 237,238 234,241 234,246 V 252 C 234,257 237,260 242,260 H 258 V 252 H 248 V 243 H 276 V 273 H 235 C 222,273 216,266 216,254 V 244 C 216,232 222,225 236,225 Z" />
+                    <!-- C -->
+                    <path d="M 303,205 H 348 V 222 H 308 C 302,222 299,225 299,231 V 247 C 299,253 302,256 308,256 H 348 V 273 H 303 C 287,273 279,264 279,249 V 229 C 279,214 287,205 303,205 Z" />
+                  </g>
+
+                  <!-- Middle University Name Line -->
+                  <text x="250" y="293" fill="#0d823b" font-size="12.2" font-weight="900" font-family="'Arial Narrow', Arial, sans-serif" text-anchor="middle" letter-spacing="0.4">BGC TRUST UNIVERSITY BANGLADESH</text>
+
+                  <!-- Bottom Three Rounded Gold-and-Green Base Blocks -->
+                  <g fill="#c09b40" stroke="#0d823b" stroke-width="3">
+                    <path d="M 148,300 H 215 V 306 C 215,311 211,314 205,314 H 148 Z" />
+                    <path d="M 222,300 H 278 V 306 C 278,311 274,314 268,314 H 232 C 226,314 222,311 222,306 Z" />
+                    <path d="M 285,300 H 348 V 314 H 295 C 289,314 285,311 285,306 Z" />
+                  </g>
+                </svg>
+              </div>
+
+              <div class="sheet-top">
+                <div class="uni-header">
+                  <div class="uni-name">BGC TRUST UNIVERSITY BANGLADESH</div>
+                  <div class="uni-dept" id="tplDeptHead">Department of Computer Science &amp; Engineering</div>
+                  <div class="uni-rule"></div>
+                </div>
+
+                <div class="title-wrap">
+                  <div class="doc-heading" id="tplDocTitle">ASSIGNMENT</div>
+                </div>
+
+                <div class="meta-list">
+                  <div class="meta-item" id="tplExpRow" style="display:none;">
+                    <div class="meta-lbl">EXPERIMENT NO</div>
+                    <div class="meta-val" id="tplExpVal">: </div>
+                  </div>
+                  <div class="meta-item">
+                    <div class="meta-lbl" id="tplTopicLbl">ASSIGNMENT TOPIC</div>
+                    <div class="meta-val" id="tplTopicVal">: </div>
+                  </div>
+                  <div class="meta-item">
+                    <div class="meta-lbl">COURSE TITLE</div>
+                    <div class="meta-val" id="tplCourseTitleVal">: </div>
+                  </div>
+                  <div class="meta-item">
+                    <div class="meta-lbl">COURSE CODE</div>
+                    <div class="meta-val" id="tplCourseCodeVal">: </div>
+                  </div>
+                </div>
+
+                <div class="boxes-grid">
+                  <div class="info-box">
+                    <div>
+                      <div class="box-bar">SUBMITTED BY</div>
+                      <div class="stu-list">
+                        <div class="stu-row">
+                          <span class="stu-key">Name</span>
+                          <span class="stu-val" id="tplStuName">: </span>
+                        </div>
+                        <div class="stu-row">
+                          <span class="stu-key">ID</span>
+                          <span class="stu-val" id="tplStuId">: </span>
+                        </div>
+                        <div class="stu-row">
+                          <span class="stu-key">Semester</span>
+                          <span class="stu-val" id="tplStuSem">: </span>
+                        </div>
+                        <div class="stu-row">
+                          <span class="stu-key">Program</span>
+                          <span class="stu-val" id="tplStuProg">: </span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="box-foot">
+                      <div class="box-dept" id="tplDeptLeft">Department of Computer Science &amp; Engineering</div>
+                      <div class="box-uni">BGC Trust University Bangladesh</div>
+                    </div>
+                  </div>
+
+                  <div class="info-box">
+                    <div>
+                      <div class="box-bar">SUBMITTED TO</div>
+                      <div class="tch-body">
+                        <div class="tch-name" id="tplTchName">&nbsp;</div>
+                        <div class="tch-desig" id="tplTchDesig">&nbsp;</div>
+                      </div>
+                    </div>
+                    <div class="box-foot">
+                      <div class="box-dept" id="tplDeptRight">Department of Computer Science &amp; Engineering</div>
+                      <div class="box-uni">BGC Trust University Bangladesh</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sheet-bottom">
+                <div>
+                  <div class="sub-lbl">DATE OF SUBMISSION</div>
+                  <div class="sub-val" id="tplSubDate">&nbsp;</div>
+                </div>
+                <div class="sig-box">
+                  <div class="sig-line"></div>
+                  <div class="sig-lbl">Signature of Course Teacher</div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- A4 PDF Ready Modal (Fallback when desktop or sandbox blocks OS file share) -->
+  <div class="modal-bg" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">A4 PDF Ready</h2>
+        <button type="button" class="modal-x" id="btnCloseModal" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="file-tag" id="modalFileName">BGCTUB_Assignment_Cover.pdf</div>
+        <div class="modal-img-wrap">
+          <img id="modalPreviewImg" alt="A4 Cover Preview" />
+        </div>
+        <button type="button" class="btn btn-wa" id="btnModalShare" style="margin-bottom:0;">
+          Share PDF File Now
+        </button>
+        <div class="btn-grid-2" style="margin-bottom:0;">
+          <button type="button" class="btn btn-primary" id="btnModalDlPdf">Download PDF</button>
+          <button type="button" class="btn btn-outline" id="btnModalDlDocx">Download DOCX</button>
+        </div>
+        <button type="button" class="btn btn-outline" id="btnModalPrint" style="width:100%;">Print A4</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const DEPARTMENTS = {
+        'Department of Computer Science & Engineering': ['B.Sc. (Hons) in CSE', 'M.Sc. in CSE'],
+        'Department of Business Administration': ['BBA', 'MBA', 'MBA (Executive)'],
+        'Department of English': ['B.A. (Hons) in English', 'M.A. in English'],
+        'Department of Law': ['LL.B. (Hons.)', 'LL.B. (2 Years)'],
+        'Department of Pharmacy': ['B.Pharm (Hons.)'],
+        'Department of Journalism & Media Studies': ['B.S.S. (Hons.) in JMS'],
+        'Department of Sociology': ['B.S.S. (Hons.) in Sociology', 'M.S.S. in Sociology']
+      };
+
+      const state = {
+        mode: 'ASSIGNMENT',
+        department: 'Department of Computer Science & Engineering',
+        experimentNo: '',
+        topic: '',
+        courseTitle: '',
+        courseCode: '',
+        studentName: '',
+        studentId: '',
+        semester: '',
+        program: '',
+        teacherName: '',
+        teacherDesignation: '',
+        submissionDate: ''
+      };
+
+      const el = {
+        btnAssignment: document.getElementById('btnAssignment'),
+        btnLabReport: document.getElementById('btnLabReport'),
+        selDepartment: document.getElementById('selDepartment'),
+        sec1Title: document.getElementById('sec1Title'),
+        expNoGroup: document.getElementById('expNoGroup'),
+        inpExpNo: document.getElementById('inpExpNo'),
+        lblTopic: document.getElementById('lblTopic'),
+        inpTopic: document.getElementById('inpTopic'),
+        inpCourseTitle: document.getElementById('inpCourseTitle'),
+        inpCourseCode: document.getElementById('inpCourseCode'),
+        inpStudentName: document.getElementById('inpStudentName'),
+        inpStudentId: document.getElementById('inpStudentId'),
+        inpSemester: document.getElementById('inpSemester'),
+        inpProgram: document.getElementById('inpProgram'),
+        progList: document.getElementById('progList'),
+        inpTeacherName: document.getElementById('inpTeacherName'),
+        inpTeacherDesig: document.getElementById('inpTeacherDesig'),
+        inpDate: document.getElementById('inpDate'),
+        datePicker: document.getElementById('datePicker'),
+
+        tplDeptHead: document.getElementById('tplDeptHead'),
+        tplDocTitle: document.getElementById('tplDocTitle'),
+        tplExpRow: document.getElementById('tplExpRow'),
+        tplExpVal: document.getElementById('tplExpVal'),
+        tplTopicLbl: document.getElementById('tplTopicLbl'),
+        tplTopicVal: document.getElementById('tplTopicVal'),
+        tplCourseTitleVal: document.getElementById('tplCourseTitleVal'),
+        tplCourseCodeVal: document.getElementById('tplCourseCodeVal'),
+        tplStuName: document.getElementById('tplStuName'),
+        tplStuId: document.getElementById('tplStuId'),
+        tplStuSem: document.getElementById('tplStuSem'),
+        tplStuProg: document.getElementById('tplStuProg'),
+        tplDeptLeft: document.getElementById('tplDeptLeft'),
+        tplTchName: document.getElementById('tplTchName'),
+        tplTchDesig: document.getElementById('tplTchDesig'),
+        tplDeptRight: document.getElementById('tplDeptRight'),
+        tplSubDate: document.getElementById('tplSubDate'),
+
+        previewStage: document.getElementById('previewStage'),
+        sheetHolder: document.getElementById('sheetHolder'),
+        a4Sheet: document.getElementById('a4Sheet'),
+        btnZoomOut: document.getElementById('btnZoomOut'),
+        zoomReadout: document.getElementById('zoomReadout'),
+        btnZoomIn: document.getElementById('btnZoomIn'),
+        btnZoomFit: document.getElementById('btnZoomFit'),
+
+        btnShareWaPdf: document.getElementById('btnShareWaPdf'),
+        btnDlPdf: document.getElementById('btnDlPdf'),
+        btnDlDocx: document.getElementById('btnDlDocx'),
+        btnPrint: document.getElementById('btnPrint'),
+        btnReset: document.getElementById('btnReset'),
+
+        pdfModal: document.getElementById('pdfModal'),
+        btnCloseModal: document.getElementById('btnCloseModal'),
+        modalFileName: document.getElementById('modalFileName'),
+        modalPreviewImg: document.getElementById('modalPreviewImg'),
+        btnModalShare: document.getElementById('btnModalShare'),
+        btnModalDlPdf: document.getElementById('btnModalDlPdf'),
+        btnModalDlDocx: document.getElementById('btnModalDlDocx'),
+        btnModalPrint: document.getElementById('btnModalPrint'),
+
+        toast: document.getElementById('toast')
+      };
+
+      let toastTimeout = null;
+      function notify(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => el.toast.classList.remove('show'), 3200);
+      }
+
+      function esc(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function colonVal(val) {
+        return val ? `: ${esc(val)}` : ': ';
+      }
+
+      function colonSem(val) {
+        if (!val) return ': ';
+        const m = val.match(/^(\d+)(st|nd|rd|th)(.*)$/i);
+        if (m) {
+          return `: ${esc(m[1])}<sup style="font-size:0.72em;line-height:0;">${esc(m[2])}</sup>${esc(m[3])}`;
+        }
+        return `: ${esc(val)}`;
+      }
+
+      function formatIsoDate(iso) {
+        if (!iso) return '';
+        const p = iso.split('-');
+        if (p.length !== 3) return iso;
+        const months = [
+          'January', 'February', 'March', 'April', 'May', 'June',
+          'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        const m = parseInt(p[1], 10) - 1;
+        const d = parseInt(p[2], 10);
+        if (m < 0 || m > 11 || isNaN(d)) return iso;
+        return `${months[m]} ${d}, ${p[0]}`;
+      }
+
+      function updatePrograms() {
+        const list = DEPARTMENTS[state.department] || [];
+        el.progList.innerHTML = list.map((p) => `<option value="${esc(p)}"></option>`).join('');
+        el.inpProgram.placeholder = list[0] ? `e.g., ${list[0]}` : 'Enter program';
+      }
+
+      function renderPreview() {
+        const isLab = state.mode === 'LAB REPORT';
+        el.btnAssignment.classList.toggle('active', !isLab);
+        el.btnLabReport.classList.toggle('active', isLab);
+
+        el.sec1Title.textContent = isLab ? '1. Lab Report Details' : '1. Assignment Details';
+        el.expNoGroup.style.display = isLab ? 'block' : 'none';
+        el.lblTopic.textContent = isLab ? 'Experiment Name' : 'Assignment Topic';
+        el.inpTopic.placeholder = isLab
+          ? 'e.g., Implementation of Lexical Analyzer'
+          : 'e.g., Parsers (Classwork + Homework)';
+
+        el.tplDeptHead.textContent = state.department;
+        el.tplDeptLeft.textContent = state.department;
+        el.tplDeptRight.textContent = state.department;
+
+        el.tplDocTitle.textContent = isLab ? 'LAB REPORT' : 'ASSIGNMENT';
+        el.tplExpRow.style.display = isLab ? 'flex' : 'none';
+        el.tplExpVal.innerHTML = colonVal(state.experimentNo);
+        el.tplTopicLbl.textContent = isLab ? 'EXPERIMENT NAME' : 'ASSIGNMENT TOPIC';
+        el.tplTopicVal.innerHTML = colonVal(state.topic);
+        el.tplCourseTitleVal.innerHTML = colonVal(state.courseTitle);
+        el.tplCourseCodeVal.innerHTML = colonVal(state.courseCode);
+
+        el.tplStuName.innerHTML = colonVal(state.studentName);
+        el.tplStuId.innerHTML = colonVal(state.studentId);
+        el.tplStuSem.innerHTML = colonSem(state.semester);
+        el.tplStuProg.innerHTML = colonVal(state.program);
+
+        el.tplTchName.innerHTML = state.teacherName ? esc(state.teacherName) : '&nbsp;';
+        el.tplTchDesig.innerHTML = state.teacherDesignation ? esc(state.teacherDesignation) : '&nbsp;';
+        el.tplSubDate.innerHTML = state.submissionDate ? esc(state.submissionDate) : '&nbsp;';
+      }
+
+      // Zoom Controls (-, +, Fit)
+      const SHEET_W = 794;
+      const SHEET_H = 1123;
+      let autoFit = true;
+      let zoomPct = 75;
+
+      function calcFitZoom() {
+        const w = el.previewStage.clientWidth || document.documentElement.clientWidth || 360;
+        return Math.max(25, Math.min(100, Math.floor(((w - 24) / SHEET_W) * 100)));
+      }
+
+      function applyZoom() {
+        if (autoFit) zoomPct = calcFitZoom();
+        const s = zoomPct / 100;
+        el.a4Sheet.style.transform = `scale(${s})`;
+        el.sheetHolder.style.width = `${Math.round(SHEET_W * s)}px`;
+        el.sheetHolder.style.height = `${Math.round(SHEET_H * s)}px`;
+        el.zoomReadout.textContent = `${zoomPct}%`;
+        el.btnZoomFit.classList.toggle('active', autoFit);
+      }
+
+      el.btnZoomOut.addEventListener('click', () => {
+        autoFit = false;
+        zoomPct = Math.max(25, zoomPct - 5);
+        applyZoom();
+      });
+
+      el.btnZoomIn.addEventListener('click', () => {
+        autoFit = false;
+        zoomPct = Math.min(150, zoomPct + 5);
+        applyZoom();
+      });
+
+      el.btnZoomFit.addEventListener('click', () => {
+        autoFit = true;
+        applyZoom();
+      });
+
+      let lastW = window.innerWidth;
+      window.addEventListener('resize', () => {
+        if (window.innerWidth !== lastW) {
+          lastW = window.innerWidth;
+          if (autoFit) applyZoom();
+        }
+      });
+
+      // Form Bindings
+      let cachedPdf = null;
+      let buildTimer = null;
+
+      function onChange() {
+        renderPreview();
+        clearTimeout(buildTimer);
+        buildTimer = setTimeout(() => {
+          cachedPdf = buildA4Pdf();
+        }, 80);
+      }
+
+      el.btnAssignment.addEventListener('click', () => {
+        state.mode = 'ASSIGNMENT';
+        onChange();
+      });
+
+      el.btnLabReport.addEventListener('click', () => {
+        state.mode = 'LAB REPORT';
+        onChange();
+      });
+
+      el.selDepartment.addEventListener('change', (e) => {
+        state.department = e.target.value;
+        updatePrograms();
+        onChange();
+      });
+
+      const bindings = [
+        [el.inpExpNo, 'experimentNo'],
+        [el.inpTopic, 'topic'],
+        [el.inpCourseTitle, 'courseTitle'],
+        [el.inpCourseCode, 'courseCode'],
+        [el.inpStudentName, 'studentName'],
+        [el.inpStudentId, 'studentId'],
+        [el.inpSemester, 'semester'],
+        [el.inpProgram, 'program'],
+        [el.inpTeacherName, 'teacherName'],
+        [el.inpTeacherDesig, 'teacherDesignation'],
+        [el.inpDate, 'submissionDate']
+      ];
+
+      bindings.forEach(([node, key]) => {
+        node.addEventListener('input', (e) => {
+          state[key] = e.target.value;
+          onChange();
+        });
+      });
+
+      el.datePicker.addEventListener('change', (e) => {
+        const val = formatIsoDate(e.target.value);
+        state.submissionDate = val;
+        el.inpDate.value = val;
+        onChange();
+      });
+
+      el.btnReset.addEventListener('click', () => {
+        state.mode = 'ASSIGNMENT';
+        state.department = 'Department of Computer Science & Engineering';
+        el.selDepartment.value = state.department;
+        updatePrograms();
+        bindings.forEach(([node, key]) => {
+          state[key] = '';
+          node.value = '';
+        });
+        el.datePicker.value = '';
+        el.pdfModal.classList.remove('open');
+        autoFit = true;
+        applyZoom();
+        onChange();
+        notify('Form cleared.');
+      });
+
+      // ===================================================================
+      // 300-DPI A4 PDF GENERATOR (WITH OFFICIAL BGCTUB SEAL WATERMARK & #111111 DEPT)
+      // ===================================================================
+      function buildA4Pdf() {
+        const W = 2480;
+        const H = 3508;
+        const MM = W / 210;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext('2d');
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, W, H);
+
+        const inset = 10 * MM;
+        const fx = inset;
+        const fy = inset;
+        const fw = W - inset * 2;
+        const fh = H - inset * 2;
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = 3.6;
+        ctx.strokeRect(fx, fy, fw, fh);
+
+        const padL = fx + 14 * MM;
+        const padR = fx + fw - 14 * MM;
+        const padT = fy + 15 * MM;
+        const padB = fy + fh - 14 * MM;
+        const contentW = padR - padL;
+        const cx = W / 2;
+
+        // Draw Official BGCTUB Circular Seal Watermark at Faint 0.06 Opacity
+        ctx.save();
+        ctx.translate(cx, H * 0.52);
+        ctx.scale(2.85, 2.85);
+        ctx.globalAlpha = 0.06;
+
+        // Outer Dark Ring
+        ctx.beginPath();
+        ctx.arc(0, 0, 218, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = '#241f20';
+        ctx.stroke();
+
+        // Inner Clipped Emblem
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, 196, 0, Math.PI * 2);
+        ctx.clip();
+
+        ctx.fillStyle = '#fcf7eb';
+        ctx.fillRect(-200, -200, 400, 400);
+
+        // Top Forest Green Arc Band
+        ctx.beginPath();
+        ctx.arc(0, 0, 204, Math.PI * 1.04, Math.PI * 1.96, false);
+        ctx.arc(0, 0, 122, Math.PI * 1.96, Math.PI * 1.04, true);
+        ctx.closePath();
+        ctx.fillStyle = '#0d823b';
+        ctx.fill();
+
+        // Bottom Golden Yellow Arc Band
+        ctx.beginPath();
+        ctx.arc(0, 0, 204, Math.PI * 0.04, Math.PI * 0.96, false);
+        ctx.arc(0, 0, 122, Math.PI * 0.96, Math.PI * 0.04, true);
+        ctx.closePath();
+        ctx.fillStyle = '#eaa72d';
+        ctx.fill();
+
+        // Left Black ESTD & Right Black 2001 Boxes
+        ctx.fillStyle = '#241f20';
+        ctx.fillRect(-206, -17, 88, 34);
+        ctx.fillRect(118, -17, 88, 34);
+        ctx.restore();
+
+        // Inner Ring Stroke
+        ctx.beginPath();
+        ctx.arc(0, 0, 196, 0, Math.PI * 2);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#241f20';
+        ctx.stroke();
+
+        const drawCurvedChars = (txt, radius, startAngle, endAngle, font, color, clockwise) => {
+          ctx.save();
+          ctx.font = font;
+          ctx.fillStyle = color;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          const chars = txt.split('');
+          const step = (endAngle - startAngle) / Math.max(1, chars.length - 1);
+          chars.forEach((ch, idx) => {
+            const ang = startAngle + idx * step;
+            ctx.save();
+            ctx.rotate(ang);
+            ctx.translate(0, clockwise ? -radius : radius);
+            if (!clockwise) ctx.rotate(Math.PI);
+            ctx.fillText(ch, 0, 0);
+            ctx.restore();
+          });
+          ctx.restore();
+        };
+
+        // Top White BGCTUB Text
+        drawCurvedChars('BGCTUB', 162, -Math.PI * 0.30, Math.PI * 0.30, '900 47px "Arial Black", Arial, sans-serif', '#ffffff', true);
+
+        // ESTD & 2001 Text
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 16px Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('ESTD', -160, 0);
+        ctx.fillText('2001', 160, 0);
+
+        // Bottom Dark BGC TRUST UNIVERSITY BANGLADESH Text
+        drawCurvedChars('BGC TRUST UNIVERSITY BANGLADESH', 174, Math.PI * 0.39, -Math.PI * 0.39, '800 19.5px Arial, sans-serif', '#241f20', false);
+
+        // Top Circular Open Book Emblem
+        ctx.beginPath();
+        ctx.arc(0, -74, 35, 0, Math.PI * 2);
+        ctx.fillStyle = '#c09b40';
+        ctx.fill();
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = '#0d823b';
+        ctx.stroke();
+
+        // Open Book Pages
+        ctx.save();
+        ctx.translate(0, -73);
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#0d823b';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(-23, -10);
+        ctx.quadraticCurveTo(-11, -15, 0, -9);
+        ctx.quadraticCurveTo(11, -15, 23, -10);
+        ctx.lineTo(21, 11);
+        ctx.quadraticCurveTo(10, 6, 0, 12);
+        ctx.quadraticCurveTo(-10, 6, -21, 11);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(-19, -13);
+        ctx.quadraticCurveTo(-9, -18, 0, -12);
+        ctx.quadraticCurveTo(9, -18, 19, -13);
+        ctx.lineTo(18, 8);
+        ctx.quadraticCurveTo(9, 3, 0, 9);
+        ctx.quadraticCurveTo(-9, 3, -18, 8);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(0, 12);
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+        ctx.restore();
+
+        // Central Gold-Filled, Green-Outlined "BGC" Monogram
+        ctx.save();
+        ctx.fillStyle = '#c09b40';
+        ctx.strokeStyle = '#0d823b';
+        ctx.lineWidth = 3.2;
+        ctx.lineJoin = 'round';
+
+        // B
+        const pB = new Path2D('M -102,-45 H -58 C -44,-45 -37,-38 -37,-28 C -37,-21 -41,-16 -47,-13 C -39,-10 -35,-4 -35,4 C -35,16 -44,23 -58,23 H -102 Z M -81,-31 V -19 H -62 C -58,-19 -55,-21 -55,-25 C -55,-29 -58,-31 -62,-31 Z M -81,-7 V 8 H -60 C -55,8 -52,5 -52,1 C -52,-4 -55,-7 -60,-7 Z');
+        ctx.fill(pB);
+        ctx.stroke(pB);
+
+        // G
+        const pG = new Path2D('M -14,-25 H 26 V -12 H -8 C -13,-12 -16,-9 -16,-4 V 2 C -16,7 -13,10 -8,10 H 8 V 2 H -2 V -7 H 26 V 23 H -15 C -28,23 -34,16 -34,4 V -6 C -34,-18 -28,-25 -14,-25 Z');
+        ctx.fill(pG);
+        ctx.stroke(pG);
+
+        // C
+        const pC = new Path2D('M 53,-45 H 98 V -28 H 58 C 52,-28 49,-25 49,-19 V -3 C 49,3 52,6 58,6 H 98 V 23 H 53 C 37,23 29,14 29,-1 V -21 C 29,-36 37,-45 53,-45 Z');
+        ctx.fill(pC);
+        ctx.stroke(pC);
+        ctx.restore();
+
+        // Middle University Name Line
+        ctx.fillStyle = '#0d823b';
+        ctx.font = '900 12.2px "Arial Narrow", Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillText('BGC TRUST UNIVERSITY BANGLADESH', 0, 43);
+
+        // Bottom Three Rounded Gold-and-Green Base Blocks
+        ctx.fillStyle = '#c09b40';
+        ctx.strokeStyle = '#0d823b';
+        ctx.lineWidth = 3;
+        const b1 = new Path2D('M -102,50 H -35 V 56 C -35,61 -39,64 -45,64 H -102 Z');
+        const b2 = new Path2D('M -28,50 H 28 V 56 C 28,61 24,64 18,64 H -18 C -24,64 -28,61 -28,56 Z');
+        const b3 = new Path2D('M 35,50 H 98 V 64 H 45 C 39,64 35,61 35,56 Z');
+        ctx.fill(b1); ctx.stroke(b1);
+        ctx.fill(b2); ctx.stroke(b2);
+        ctx.fill(b3); ctx.stroke(b3);
+
+        ctx.restore();
+
+        const isLab = state.mode === 'LAB REPORT';
+        const headingText = isLab ? 'LAB REPORT' : 'ASSIGNMENT';
+        const topicLabelText = isLab ? 'EXPERIMENT NAME' : 'ASSIGNMENT TOPIC';
+
+        // Header: Green University Name + Pure Black (#111111) Department Subtitle
+        let y = padT + 46;
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#187236';
+        ctx.font = 'bold 62px "Times New Roman", Georgia, serif';
+        ctx.fillText('BGC TRUST UNIVERSITY BANGLADESH', cx, y);
+
+        y += 46;
+        ctx.fillStyle = '#111111';
+        ctx.font = '600 41px "Segoe UI", Calibri, Arial, sans-serif';
+        ctx.fillText(state.department, cx, y);
+
+        y += 34;
+        ctx.strokeStyle = '#222222';
+        ctx.lineWidth = 4.5;
+        ctx.beginPath();
+        ctx.moveTo(padL, y);
+        ctx.lineTo(padR, y);
+        ctx.stroke();
+
+        // Main Title
+        y += 175;
+        ctx.fillStyle = '#1a1a1a';
+        ctx.font = 'bold 82px "Times New Roman", Georgia, serif';
+        ctx.fillText(headingText.split('').join(' '), cx, y);
+
+        const drawWrap = (text, x, startY, maxW, lh, font, color) => {
+          if (!text) return lh;
+          ctx.font = font;
+          ctx.fillStyle = color;
+          ctx.textAlign = 'left';
+          const words = String(text).split(/\s+/);
+          let line = '';
+          let curY = startY;
+          for (let i = 0; i < words.length; i++) {
+            const test = line ? `${line} ${words[i]}` : words[i];
+            if (ctx.measureText(test).width > maxW && i > 0) {
+              ctx.fillText(line, x, curY);
+              line = words[i];
+              curY += lh;
+            } else {
+              line = test;
+            }
+          }
+          ctx.fillText(line, x, curY);
+          return curY - startY + lh;
+        };
+
+        // Detail Rows
+        y += isLab ? 125 : 145;
+        const labelW = 505;
+        const valX = padL + labelW;
+        const valMaxW = contentW - labelW - 20;
+
+        const rows = [];
+        if (isLab) {
+          rows.push({ k: 'EXPERIMENT NO', v: state.experimentNo ? `: ${state.experimentNo}` : ':' });
+        }
+        rows.push(
+          { k: topicLabelText, v: state.topic ? `: ${state.topic}` : ':' },
+          { k: 'COURSE TITLE', v: state.courseTitle ? `: ${state.courseTitle}` : ':' },
+          { k: 'COURSE CODE', v: state.courseCode ? `: ${state.courseCode}` : ':' }
+        );
+
+        rows.forEach((r) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#187236';
+          ctx.font = 'bold 34px "Segoe UI", Calibri, Arial, sans-serif';
+          ctx.fillText(r.k, padL + 12, y);
+
+          const hUsed = drawWrap(r.v, valX, y, valMaxW, 50, 'bold 39px "Segoe UI", Calibri, Arial, sans-serif', '#181a19');
+          const bottomY = y + Math.max(30, hUsed - 18);
+          ctx.strokeStyle = '#d4dbd6';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(padL, bottomY);
+          ctx.lineTo(padR, bottomY);
+          ctx.stroke();
+          y = bottomY + (isLab ? 56 : 64);
+        });
+
+        // Two Boxes
+        y += isLab ? 45 : 60;
+        const gap = 44;
+        const boxW = (contentW - gap) / 2;
+        const boxH = 735;
+        const barH = 90;
+        const lx = padL;
+        const rx = padL + boxW + gap;
+
+        ctx.fillStyle = 'rgba(24, 114, 54, 0.04)';
+        ctx.fillRect(lx, y, boxW, boxH);
+        ctx.fillRect(rx, y, boxW, boxH);
+
+        ctx.strokeStyle = '#d4dbd6';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(lx, y, boxW, boxH);
+        ctx.strokeRect(rx, y, boxW, boxH);
+
+        ctx.fillStyle = '#187236';
+        ctx.fillRect(lx, y, boxW, barH);
+        ctx.fillRect(rx, y, boxW, barH);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 36px "Segoe UI", Calibri, Arial, sans-serif';
+        ctx.fillText('SUBMITTED BY', lx + 42, y + 57);
+        ctx.fillText('SUBMITTED TO', rx + 42, y + 57);
+
+        let sy = y + barH + 76;
+        [
+          { k: 'Name', v: state.studentName ? `: ${state.studentName}` : ':' },
+          { k: 'ID', v: state.studentId ? `: ${state.studentId}` : ':' },
+          { k: 'Semester', v: state.semester ? `: ${state.semester}` : ':' },
+          { k: 'Program', v: state.program ? `: ${state.program}` : ':' }
+        ].forEach((f) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#187236';
+          ctx.font = '600 37px "Segoe UI", Calibri, Arial, sans-serif';
+          ctx.fillText(f.k, lx + 42, sy);
+
+          const used = drawWrap(f.v, lx + 250, sy, boxW - 290, 46, 'bold 39px "Segoe UI", Calibri, Arial, sans-serif', '#181a19');
+          sy += Math.max(64, used + 16);
+        });
+
+        let ty = y + barH + 84;
+        if (state.teacherName) {
+          const usedT = drawWrap(state.teacherName, rx + 42, ty, boxW - 84, 58, 'bold 48px "Times New Roman", Georgia, serif', '#181a19');
+          ty += usedT + 8;
+        }
+        if (state.teacherDesignation) {
+          drawWrap(state.teacherDesignation, rx + 42, ty, boxW - 84, 46, 'italic bold 39px "Segoe UI", Calibri, Arial, sans-serif', '#346e48');
+        }
+
+        const boxFootY = y + boxH - 86;
+        [lx, rx].forEach((bx) => {
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#1e2320';
+          ctx.font = 'bold 33px "Segoe UI", Calibri, Arial, sans-serif';
+          ctx.fillText(state.department, bx + 42, boxFootY);
+
+          ctx.fillStyle = '#5f6662';
+          ctx.font = '400 32px "Segoe UI", Calibri, Arial, sans-serif';
+          ctx.fillText('BGC Trust University Bangladesh', bx + 42, boxFootY + 44);
+        });
+
+        // Footer
+        const footY = padB - 14;
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#187236';
+        ctx.font = 'bold 33px "Segoe UI", Calibri, Arial, sans-serif';
+        ctx.fillText('DATE OF SUBMISSION', padL, footY - 50);
+
+        ctx.fillStyle = '#181a19';
+        ctx.font = 'bold 41px "Segoe UI", Calibri, Arial, sans-serif';
+        ctx.fillText(state.submissionDate || '', padL, footY);
+
+        const sigW = 580;
+        const sigR = padR;
+        const sigL = sigR - sigW;
+        const sigY = footY - 45;
+
+        ctx.strokeStyle = '#222222';
+        ctx.lineWidth = 3.5;
+        ctx.beginPath();
+        ctx.moveTo(sigL, sigY);
+        ctx.lineTo(sigR, sigY);
+        ctx.stroke();
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#4b524e';
+        ctx.font = '500 34px "Segoe UI", Calibri, Arial, sans-serif';
+        ctx.fillText('Signature of Course Teacher', (sigL + sigR) / 2, footY);
+
+        // Encode PDF 1.4
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.94);
+        const bin = atob(dataUrl.split(',')[1]);
+        const imgBytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) imgBytes[i] = bin.charCodeAt(i);
+
+        const enc = new TextEncoder();
+        const chunks = [];
+        const offsets = [0];
+        let len = 0;
+
+        const addStr = (s) => {
+          const b = enc.encode(s);
+          chunks.push(b);
+          len += b.length;
+        };
+        const addBytes = (b) => {
+          chunks.push(b);
+          len += b.length;
+        };
+
+        addStr('%PDF-1.4\n%\xFF\xFF\xFF\xFF\n');
+        offsets.push(len);
+        addStr('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+        offsets.push(len);
+        addStr('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+        offsets.push(len);
+        addStr('3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n');
+        offsets.push(len);
+        addStr(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${W} /Height ${H} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        addBytes(imgBytes);
+        addStr('\nendstream\nendobj\n');
+
+        const stream = 'q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+        offsets.push(len);
+        addStr(`5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}endstream\nendobj\n`);
+
+        const xref = len;
+        addStr(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);
+        for (let i = 1; i < offsets.length; i++) {
+          addStr(`${String(offsets[i]).padStart(10, '0')} 00000 n \n`);
+        }
+        addStr(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+
+        const blob = new Blob(chunks, { type: 'application/pdf' });
+        const codePart = (state.courseCode || (isLab ? 'Lab_Report' : 'Assignment'))
+          .replace(/[^a-zA-Z0-9_-]/g, '_')
+          .replace(/_+/g, '_');
+        const prefix = isLab ? 'BGCTUB_Lab_Report_Cover' : 'BGCTUB_Assignment_Cover';
+        const fileName = `${prefix}_${codePart}.pdf`;
+
+        return {
+          blob,
+          fileName,
+          dataUrl,
+          file: new File([blob], fileName, { type: 'application/pdf', lastModified: Date.now() })
+        };
+      }
+
+      // OpenXML .DOCX Generator
+      function buildDocx() {
+        const escXml = (s) =>
+          String(s || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&apos;');
+
+        const isLab = state.mode === 'LAB REPORT';
+        const spacedHeading = isLab ? 'L A B   R E P O R T' : 'A S S I G N M E N T';
+        const topicLabel = isLab ? 'EXPERIMENT NAME' : 'ASSIGNMENT TOPIC';
+
+        const metaRow = (k, v) => `
+          <w:tr>
+            <w:tc>
+              <w:tcPr>
+                <w:tcW w:w="2800" w:type="dxa"/>
+                <w:tcBorders><w:top w:val="none"/><w:left w:val="none"/><w:right w:val="none"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="D4DBD6"/></w:tcBorders>
+                <w:tcMar><w:top w:w="105" w:type="dxa"/><w:bottom w:w="105" w:type="dxa"/></w:tcMar>
+              </w:tcPr>
+              <w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="187236"/><w:sz w:val="17"/></w:rPr><w:t>${escXml(k)}</w:t></w:r></w:p>
+            </w:tc>
+            <w:tc>
+              <w:tcPr>
+                <w:tcW w:w="6746" w:type="dxa"/>
+                <w:tcBorders><w:top w:val="none"/><w:left w:val="none"/><w:right w:val="none"/><w:bottom w:val="single" w:sz="4" w:space="0" w:color="D4DBD6"/></w:tcBorders>
+                <w:tcMar><w:top w:w="105" w:type="dxa"/><w:bottom w:w="105" w:type="dxa"/></w:tcMar>
+              </w:tcPr>
+              <w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="181A19"/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">: ${escXml(v || '')}</w:t></w:r></w:p>
+            </w:tc>
+          </w:tr>`;
+
+        const stuRow = (k, v) => `
+          <w:p>
+            <w:pPr><w:spacing w:after="105"/></w:pPr>
+            <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="187236"/><w:sz w:val="18"/></w:rPr><w:t xml:space="preserve">${escXml(k.padEnd(11, ' '))}</w:t></w:r>
+            <w:r><w:tab/></w:r>
+            <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="181A19"/><w:sz w:val="19"/></w:rPr><w:t xml:space="preserve">: ${escXml(v || '')}</w:t></w:r>
+          </w:p>`;
+
+        const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:body>
+    <w:tbl>
+      <w:tblPr>
+        <w:tblW w:w="10546" w:type="dxa"/>
+        <w:tblBorders>
+          <w:top w:val="single" w:sz="12" w:space="0" w:color="111111"/>
+          <w:left w:val="single" w:sz="12" w:space="0" w:color="111111"/>
+          <w:bottom w:val="single" w:sz="12" w:space="0" w:color="111111"/>
+          <w:right w:val="single" w:sz="12" w:space="0" w:color="111111"/>
+        </w:tblBorders>
+      </w:tblPr>
+      <w:tr>
+        <w:tc>
+          <w:tcPr>
+            <w:tcW w:w="10546" w:type="dxa"/>
+            <w:tcMar><w:top w:w="500" w:type="dxa"/><w:bottom w:w="460" w:type="dxa"/><w:left w:w="500" w:type="dxa"/><w:right w:w="500" w:type="dxa"/></w:tcMar>
+          </w:tcPr>
+          <w:p>
+            <w:pPr><w:jc w:val="center"/><w:spacing w:after="60"/></w:pPr>
+            <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:color w:val="187236"/><w:sz w:val="35"/></w:rPr><w:t>BGC TRUST UNIVERSITY BANGLADESH</w:t></w:r>
+          </w:p>
+          <w:p>
+            <w:pPr><w:jc w:val="center"/><w:spacing w:after="460"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="10" w:color="222222"/></w:pBdr></w:pPr>
+            <w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="111111"/><w:sz w:val="21"/></w:rPr><w:t>${escXml(state.department)}</w:t></w:r>
+          </w:p>
+          <w:p>
+            <w:pPr><w:jc w:val="center"/><w:spacing w:before="220" w:after="440"/></w:pPr>
+            <w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:color w:val="1A1A1A"/><w:sz w:val="44"/></w:rPr><w:t xml:space="preserve">${escXml(spacedHeading)}</w:t></w:r>
+          </w:p>
+          <w:tbl>
+            <w:tblPr><w:tblW w:w="9546" w:type="dxa"/></w:tblPr>
+            ${isLab ? metaRow('EXPERIMENT NO', state.experimentNo) : ''}
+            ${metaRow(topicLabel, state.topic)}
+            ${metaRow('COURSE TITLE', state.courseTitle)}
+            ${metaRow('COURSE CODE', state.courseCode)}
+          </w:tbl>
+          <w:p><w:pPr><w:spacing w:before="${isLab ? '260' : '380'}" w:after="0"/></w:pPr></w:p>
+          <w:tbl>
+            <w:tblPr><w:tblW w:w="9546" w:type="dxa"/></w:tblPr>
+            <w:tr>
+              <w:tc>
+                <w:tcPr><w:tcW w:w="4620" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="187236"/><w:tcMar><w:top w:w="100" w:type="dxa"/><w:bottom w:w="100" w:type="dxa"/><w:left w:w="180" w:type="dxa"/><w:right w:w="180" w:type="dxa"/></w:tcMar></w:tcPr>
+                <w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="FFFFFF"/><w:sz w:val="18"/></w:rPr><w:t>SUBMITTED BY</w:t></w:r></w:p>
+              </w:tc>
+              <w:tc><w:tcPr><w:tcW w:w="306" w:type="dxa"/></w:tcPr><w:p/></w:tc>
+              <w:tc>
+                <w:tcPr><w:tcW w:w="4620" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="187236"/><w:tcMar><w:top w:w="100" w:type="dxa"/><w:bottom w:w="100" w:type="dxa"/><w:left w:w="180" w:type="dxa"/><w:right w:w="180" w:type="dxa"/></w:tcMar></w:tcPr>
+                <w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="FFFFFF"/><w:sz w:val="18"/></w:rPr><w:t>SUBMITTED TO</w:t></w:r></w:p>
+              </w:tc>
+            </w:tr>
+            <w:tr>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="4620" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F7FAF8"/>
+                  <w:tcBorders><w:left w:val="single" w:sz="6" w:space="0" w:color="D4DBD6"/><w:right w:val="single" w:sz="6" w:space="0" w:color="D4DBD6"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="D4DBD6"/></w:tcBorders>
+                  <w:tcMar><w:top w:w="200" w:type="dxa"/><w:bottom w:w="180" w:type="dxa"/><w:left w:w="180" w:type="dxa"/><w:right w:w="180" w:type="dxa"/></w:tcMar>
+                </w:tcPr>
+                ${stuRow('Name', state.studentName)}
+                ${stuRow('ID', state.studentId)}
+                ${stuRow('Semester', state.semester)}
+                ${stuRow('Program', state.program)}
+                <w:p><w:pPr><w:spacing w:before="360" w:after="20"/></w:pPr></w:p>
+                <w:p><w:pPr><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="1E2320"/><w:sz w:val="17"/></w:rPr><w:t>${escXml(state.department)}</w:t></w:r></w:p>
+                <w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:color w:val="5F6662"/><w:sz w:val="16"/></w:rPr><w:t>BGC Trust University Bangladesh</w:t></w:r></w:p>
+              </w:tc>
+              <w:tc><w:tcPr><w:tcW w:w="306" w:type="dxa"/></w:tcPr><w:p/></w:tc>
+              <w:tc>
+                <w:tcPr>
+                  <w:tcW w:w="4620" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="F7FAF8"/>
+                  <w:tcBorders><w:left w:val="single" w:sz="6" w:space="0" w:color="D4DBD6"/><w:right w:val="single" w:sz="6" w:space="0" w:color="D4DBD6"/><w:bottom w:val="single" w:sz="6" w:space="0" w:color="D4DBD6"/></w:tcBorders>
+                  <w:tcMar><w:top w:w="220" w:type="dxa"/><w:bottom w:w="180" w:type="dxa"/><w:left w:w="180" w:type="dxa"/><w:right w:w="180" w:type="dxa"/></w:tcMar>
+                </w:tcPr>
+                <w:p><w:pPr><w:spacing w:after="50"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:b/><w:color w:val="181A19"/><w:sz w:val="25"/></w:rPr><w:t xml:space="preserve">${escXml(state.teacherName || ' ')}</w:t></w:r></w:p>
+                <w:p><w:pPr><w:spacing w:after="120"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:i/><w:color w:val="346E48"/><w:sz w:val="19"/></w:rPr><w:t xml:space="preserve">${escXml(state.teacherDesignation || ' ')}</w:t></w:r></w:p>
+                <w:p><w:pPr><w:spacing w:before="720" w:after="20"/></w:pPr></w:p>
+                <w:p><w:pPr><w:spacing w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="1E2320"/><w:sz w:val="17"/></w:rPr><w:t>${escXml(state.department)}</w:t></w:r></w:p>
+                <w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:color w:val="5F6662"/><w:sz w:val="16"/></w:rPr><w:t>BGC Trust University Bangladesh</w:t></w:r></w:p>
+              </w:tc>
+            </w:tr>
+          </w:tbl>
+          <w:p><w:pPr><w:spacing w:before="1750" w:after="0"/></w:pPr></w:p>
+          <w:tbl>
+            <w:tblPr><w:tblW w:w="9546" w:type="dxa"/></w:tblPr>
+            <w:tr>
+              <w:tc>
+                <w:tcPr><w:tcW w:w="5546" w:type="dxa"/><w:vAlign w:val="bottom"/></w:tcPr>
+                <w:p><w:pPr><w:spacing w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="187236"/><w:sz w:val="16"/></w:rPr><w:t>DATE OF SUBMISSION</w:t></w:r></w:p>
+                <w:p><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="181A19"/><w:sz w:val="20"/></w:rPr><w:t xml:space="preserve">${escXml(state.submissionDate || ' ')}</w:t></w:r></w:p>
+              </w:tc>
+              <w:tc>
+                <w:tcPr><w:tcW w:w="4000" w:type="dxa"/><w:vAlign w:val="bottom"/></w:tcPr>
+                <w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:top w:val="single" w:sz="8" w:space="6" w:color="222222"/></w:pBdr></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:color w:val="4B524E"/><w:sz w:val="17"/></w:rPr><w:t>Signature of Course Teacher</w:t></w:r></w:p>
+              </w:tc>
+            </w:tr>
+          </w:tbl>
+        </w:tc>
+      </w:tr>
+    </w:tbl>
+    <w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="680" w:right="680" w:bottom="680" w:left="680"/></w:sectPr>
+  </w:body>
+</w:document>`;
+
+        const files = [
+          {
+            name: '[Content_Types].xml',
+            content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'
+          },
+          {
+            name: '_rels/.rels',
+            content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'
+          },
+          { name: 'word/document.xml', content: docXml }
+        ];
+
+        const crcTable = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+          crcTable[i] = c;
+        }
+        const crc32 = (bytes) => {
+          let crc = 0xffffffff;
+          for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+          return (crc ^ 0xffffffff) >>> 0;
+        };
+
+        const enc = new TextEncoder();
+        const local = [];
+        const central = [];
+        let offset = 0;
+
+        files.forEach((f) => {
+          const nb = enc.encode(f.name);
+          const db = enc.encode(f.content);
+          const sum = crc32(db);
+
+          const lh = new ArrayBuffer(30 + nb.length);
+          const lv = new DataView(lh);
+          lv.setUint32(0, 0x04034b50, true);
+          lv.setUint16(4, 20, true);
+          lv.setUint16(6, 0x0800, true);
+          lv.setUint32(14, sum, true);
+          lv.setUint32(18, db.length, true);
+          lv.setUint32(22, db.length, true);
+          lv.setUint16(26, nb.length, true);
+          new Uint8Array(lh, 30).set(nb);
+          local.push(new Uint8Array(lh), db);
+
+          const ch = new ArrayBuffer(46 + nb.length);
+          const cv = new DataView(ch);
+          cv.setUint32(0, 0x02014b50, true);
+          cv.setUint16(4, 20, true);
+          cv.setUint16(6, 20, true);
+          cv.setUint16(8, 0x0800, true);
+          cv.setUint32(16, sum, true);
+          cv.setUint32(20, db.length, true);
+          cv.setUint32(24, db.length, true);
+          cv.setUint16(28, nb.length, true);
+          cv.setUint32(42, offset, true);
+          new Uint8Array(ch, 46).set(nb);
+          central.push(new Uint8Array(ch));
+
+          offset += 30 + nb.length + db.length;
+        });
+
+        const cSize = central.reduce((s, p) => s + p.length, 0);
+        const eocd = new ArrayBuffer(22);
+        const ev = new DataView(eocd);
+        ev.setUint32(0, 0x06054b50, true);
+        ev.setUint16(8, files.length, true);
+        ev.setUint16(10, files.length, true);
+        ev.setUint32(12, cSize, true);
+        ev.setUint32(16, offset, true);
+
+        const mime = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+        const blob = new Blob([...local, ...central, new Uint8Array(eocd)], { type: mime });
+        const codePart = (state.courseCode || (isLab ? 'Lab_Report' : 'Assignment'))
+          .replace(/[^a-zA-Z0-9_-]/g, '_')
+          .replace(/_+/g, '_');
+        const prefix = isLab ? 'BGCTUB_Lab_Report_Cover' : 'BGCTUB_Assignment_Cover';
+        return { blob, fileName: `${prefix}_${codePart}.docx` };
+      }
+
+      function saveBlob(blob, fileName) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+      }
+
+      function openPdfModal(pdf) {
+        el.modalFileName.textContent = pdf.fileName;
+        el.modalPreviewImg.src = pdf.dataUrl;
+        el.pdfModal.classList.add('open');
+      }
+
+      async function sharePdfFile(pdf) {
+        if (navigator.share) {
+          const canShare = typeof navigator.canShare === 'function'
+            ? navigator.canShare({ files: [pdf.file] })
+            : true;
+          if (canShare) {
+            try {
+              await navigator.share({ files: [pdf.file] });
+              notify(`Shared ${pdf.fileName}`);
+              return;
+            } catch (err) {
+              if (err && err.name === 'AbortError') return;
+            }
+          }
+        }
+        saveBlob(pdf.blob, pdf.fileName);
+        openPdfModal(pdf);
+      }
+
+      // Actions
+      el.btnShareWaPdf.addEventListener('click', () => {
+        cachedPdf = buildA4Pdf();
+        sharePdfFile(cachedPdf);
+      });
+
+      el.btnDlPdf.addEventListener('click', () => {
+        cachedPdf = buildA4Pdf();
+        saveBlob(cachedPdf.blob, cachedPdf.fileName);
+        openPdfModal(cachedPdf);
+        notify(`Saved ${cachedPdf.fileName}`);
+      });
+
+      el.btnDlDocx.addEventListener('click', () => {
+        const docx = buildDocx();
+        saveBlob(docx.blob, docx.fileName);
+        notify(`Saved ${docx.fileName}`);
+      });
+
+      el.btnPrint.addEventListener('click', () => window.print());
+
+      el.btnModalShare.addEventListener('click', () => {
+        if (!cachedPdf) cachedPdf = buildA4Pdf();
+        sharePdfFile(cachedPdf);
+      });
+
+      el.btnModalDlPdf.addEventListener('click', () => {
+        if (!cachedPdf) cachedPdf = buildA4Pdf();
+        saveBlob(cachedPdf.blob, cachedPdf.fileName);
+        notify(`Saved ${cachedPdf.fileName}`);
+      });
+
+      el.btnModalDlDocx.addEventListener('click', () => {
+        const docx = buildDocx();
+        saveBlob(docx.blob, docx.fileName);
+        notify(`Saved ${docx.fileName}`);
+      });
+
+      el.btnModalPrint.addEventListener('click', () => {
+        el.pdfModal.classList.remove('open');
+        window.print();
+      });
+
+      el.btnCloseModal.addEventListener('click', () => el.pdfModal.classList.remove('open'));
+      el.pdfModal.addEventListener('click', (e) => {
+        if (e.target === el.pdfModal) el.pdfModal.classList.remove('open');
+      });
+
+      // Init
+      updatePrograms();
+      renderPreview();
+      applyZoom();
+      cachedPdf = buildA4Pdf();
+    })();
+  </script>
+</body>
+</html>
+```
